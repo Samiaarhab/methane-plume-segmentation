@@ -88,3 +88,7 @@ results/     résultats et historiques d'entraînement
 ```
 
 Remarque : les journaux d'entraînement des ResNet affichent « ResNet-34 » : c'est un libellé obsolète (corrigé dans le code), l'architecture utilisée est bien `resnet18` (voir `options.json` de chaque run).
+
+## Modèles de la grille de transfer learning
+
+Les 9 modèles de la grille (ImageNet, Sentinel-2, scratch × all / first / last / lora) sont dans la [release v1.0](https://github.com/Samiaarhab/methane-plume-segmentation/releases/tag/v1.0) : `modeles_transfert.zip` (471 Mo), avec `best.pt`, `options.json` et `split.json` pour chaque run. Dans le dépôt, seuls les modèles principaux sont versionnés dans `models/` (3 seeds du mini U-Net, 1300 tuiles, et les 2 ResNet-18 `p125_s2_first` et `p125_in_all`).
