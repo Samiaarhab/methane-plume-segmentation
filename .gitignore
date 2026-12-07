@@ -1,0 +1,10 @@
+data/
+runs/
+*.npz
+*.pt
+!models/**/*.pt
+!models/**/*.npz
+venv/
+__pycache__/
+hf_cache/
+.ipynb_checkpoints/

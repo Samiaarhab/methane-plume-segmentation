@@ -1,0 +1,53 @@
+500 tuiles -> 408 entrainement / 92 validation | cuda
+entree=bands+mag1c pos_weight=3.0 prior=0.01 bn=True dropout=0.0 augment=True lr=0.001 weight_decay=0.0001 base=32
+126 canaux en entree | ResNet-34 strategie=all | encodeur ajuste a 100.0 % | 14 713 937 parametres entraines sur 14 713 937
+epoque   1 | perte 1.0480 | val F1 0.011 (P 0.04 R 0.01) | meilleur seuil 0.1 -> F1 0.018 | 134s *
+epoque   2 | perte 1.0428 | val F1 0.015 (P 0.04 R 0.01) | meilleur seuil 0.1 -> F1 0.031 | 107s *
+epoque   3 | perte 1.0095 | val F1 0.246 (P 0.26 R 0.23) | meilleur seuil 0.3 -> F1 0.264 | 138s *
+epoque   4 | perte 0.8938 | val F1 0.483 (P 0.44 R 0.54) | meilleur seuil 0.5 -> F1 0.483 | 153s *
+epoque   5 | perte 0.8280 | val F1 0.471 (P 0.52 R 0.43) | meilleur seuil 0.2 -> F1 0.486 | 200s *
+epoque   6 | perte 0.7836 | val F1 0.460 (P 0.49 R 0.44) | meilleur seuil 0.3 -> F1 0.469 | 156s
+epoque   7 | perte 0.7384 | val F1 0.541 (P 0.53 R 0.55) | meilleur seuil 0.4 -> F1 0.543 | 167s *
+epoque   8 | perte 0.6859 | val F1 0.451 (P 0.48 R 0.43) | meilleur seuil 0.1 -> F1 0.471 | 163s
+epoque   9 | perte 0.6615 | val F1 0.475 (P 0.66 R 0.37) | meilleur seuil 0.1 -> F1 0.552 | 166s *
+epoque  10 | perte 0.6375 | val F1 0.474 (P 0.46 R 0.49) | meilleur seuil 0.5 -> F1 0.474 | 87s
+epoque  11 | perte 0.6375 | val F1 0.537 (P 0.47 R 0.63) | meilleur seuil 0.3 -> F1 0.542 | 98s
+epoque  12 | perte 0.5885 | val F1 0.470 (P 0.48 R 0.46) | meilleur seuil 0.1 -> F1 0.489 | 107s
+epoque  13 | perte 0.5706 | val F1 0.528 (P 0.52 R 0.53) | meilleur seuil 0.1 -> F1 0.555 | 69s *
+epoque  14 | perte 0.5446 | val F1 0.441 (P 0.51 R 0.39) | meilleur seuil 0.1 -> F1 0.472 | 74s
+epoque  15 | perte 0.5452 | val F1 0.428 (P 0.32 R 0.64) | meilleur seuil 0.9 -> F1 0.447 | 73s
+epoque  16 | perte 0.5494 | val F1 0.543 (P 0.51 R 0.58) | meilleur seuil 0.3 -> F1 0.544 | 71s
+epoque  17 | perte 0.5566 | val F1 0.517 (P 0.49 R 0.55) | meilleur seuil 0.6 -> F1 0.518 | 67s
+epoque  18 | perte 0.5352 | val F1 0.493 (P 0.44 R 0.56) | meilleur seuil 0.1 -> F1 0.508 | 70s
+epoque  19 | perte 0.5265 | val F1 0.492 (P 0.60 R 0.42) | meilleur seuil 0.1 -> F1 0.548 | 69s
+epoque  20 | perte 0.5042 | val F1 0.546 (P 0.52 R 0.57) | meilleur seuil 0.1 -> F1 0.552 | 66s
+epoque  21 | perte 0.5125 | val F1 0.494 (P 0.41 R 0.62) | meilleur seuil 0.5 -> F1 0.494 | 71s
+epoque  22 | perte 0.5031 | val F1 0.566 (P 0.57 R 0.56) | meilleur seuil 0.1 -> F1 0.582 | 64s *
+epoque  23 | perte 0.5041 | val F1 0.497 (P 0.46 R 0.54) | meilleur seuil 0.5 -> F1 0.497 | 67s
+epoque  24 | perte 0.4960 | val F1 0.550 (P 0.53 R 0.57) | meilleur seuil 0.3 -> F1 0.552 | 69s
+epoque  25 | perte 0.4887 | val F1 0.528 (P 0.42 R 0.71) | meilleur seuil 0.4 -> F1 0.529 | 66s
+epoque  26 | perte 0.4987 | val F1 0.491 (P 0.41 R 0.61) | meilleur seuil 0.9 -> F1 0.501 | 68s
+epoque  27 | perte 0.5056 | val F1 0.535 (P 0.52 R 0.55) | meilleur seuil 0.1 -> F1 0.544 | 66s
+epoque  28 | perte 0.5109 | val F1 0.541 (P 0.48 R 0.62) | meilleur seuil 0.7 -> F1 0.544 | 70s
+epoque  29 | perte 0.4764 | val F1 0.470 (P 0.65 R 0.37) | meilleur seuil 0.1 -> F1 0.555 | 70s
+epoque  30 | perte 0.4821 | val F1 0.485 (P 0.48 R 0.49) | meilleur seuil 0.1 -> F1 0.501 | 66s
+epoque  31 | perte 0.4814 | val F1 0.558 (P 0.57 R 0.55) | meilleur seuil 0.3 -> F1 0.559 | 69s
+epoque  32 | perte 0.4756 | val F1 0.591 (P 0.48 R 0.76) | meilleur seuil 0.4 -> F1 0.592 | 67s *
+epoque  33 | perte 0.4380 | val F1 0.531 (P 0.55 R 0.52) | meilleur seuil 0.1 -> F1 0.540 | 69s
+epoque  34 | perte 0.4627 | val F1 0.568 (P 0.61 R 0.53) | meilleur seuil 0.1 -> F1 0.585 | 68s
+epoque  35 | perte 0.4410 | val F1 0.548 (P 0.67 R 0.46) | meilleur seuil 0.1 -> F1 0.580 | 68s
+epoque  36 | perte 0.4374 | val F1 0.546 (P 0.61 R 0.50) | meilleur seuil 0.1 -> F1 0.608 | 68s *
+epoque  37 | perte 0.4667 | val F1 0.507 (P 0.67 R 0.41) | meilleur seuil 0.1 -> F1 0.544 | 69s
+epoque  38 | perte 0.4281 | val F1 0.566 (P 0.60 R 0.53) | meilleur seuil 0.1 -> F1 0.573 | 70s
+epoque  39 | perte 0.4351 | val F1 0.576 (P 0.47 R 0.73) | meilleur seuil 0.7 -> F1 0.577 | 72s
+epoque  40 | perte 0.4145 | val F1 0.451 (P 0.58 R 0.37) | meilleur seuil 0.1 -> F1 0.500 | 71s
+epoque  41 | perte 0.4193 | val F1 0.557 (P 0.59 R 0.53) | meilleur seuil 0.1 -> F1 0.566 | 77s
+epoque  42 | perte 0.4070 | val F1 0.598 (P 0.54 R 0.68) | meilleur seuil 0.7 -> F1 0.603 | 94s
+epoque  43 | perte 0.4098 | val F1 0.429 (P 0.31 R 0.69) | meilleur seuil 0.9 -> F1 0.463 | 92s
+epoque  44 | perte 0.4243 | val F1 0.482 (P 0.52 R 0.45) | meilleur seuil 0.1 -> F1 0.490 | 76s
+epoque  45 | perte 0.4424 | val F1 0.436 (P 0.59 R 0.35) | meilleur seuil 0.1 -> F1 0.500 | 87s
+epoque  46 | perte 0.4155 | val F1 0.577 (P 0.53 R 0.64) | meilleur seuil 0.6 -> F1 0.578 | 97s
+epoque  47 | perte 0.3964 | val F1 0.536 (P 0.62 R 0.47) | meilleur seuil 0.3 -> F1 0.541 | 85s
+epoque  48 | perte 0.4061 | val F1 0.511 (P 0.54 R 0.49) | meilleur seuil 0.1 -> F1 0.526 | 91s
+epoque  49 | perte 0.3955 | val F1 0.506 (P 0.62 R 0.43) | meilleur seuil 0.1 -> F1 0.532 | 92s
+epoque  50 | perte 0.3843 | val F1 0.460 (P 0.56 R 0.39) | meilleur seuil 0.1 -> F1 0.469 | 98s
