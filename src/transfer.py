@@ -1,7 +1,7 @@
-"""Transfer learning : un U-Net dont la descente est un ResNet-34 pre-entraine.
+"""Transfer learning : un U-Net dont la descente est un ResNet pre-entraine (ResNet-18 ou ResNet-34, option --arch).
 
 Le reseau a la meme forme que le mini U-Net, mais sa moitie descendante (l'encodeur)
-est un ResNet-34 deja entraine sur ImageNet. La moitie qui remonte (le decodeur)
+est un ResNet deja entraine (ImageNet ou Sentinel-2). La moitie qui remonte (le decodeur)
 est neuve et toujours entrainee.
 
 Les strategies comparees ne different que par ce qu'on laisse apprendre dans
@@ -110,7 +110,7 @@ def add_lora(module, rank):
 
 
 class TransferUNet(nn.Module):
-    """U-Net a encodeur ResNet-34, avec une strategie d'adaptation au choix."""
+    """U-Net a encodeur ResNet (resnet18 ou resnet34), avec une strategie d'adaptation au choix."""
 
     # Entree : nombre de canaux, strategie, probabilite de depart, rang LoRA,
     #          weights (nom des poids pre-entraines, None pour aucun)

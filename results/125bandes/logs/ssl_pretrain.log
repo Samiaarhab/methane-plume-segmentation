@@ -1,0 +1,27 @@
+400 tuiles | 125 bandes | 25 epoques | cache 40% des bandes | cuda
+epoque   1 | erreur de reconstruction 1.1052 (repere : 1.0) | 237s
+epoque   2 | erreur de reconstruction 0.9342 (repere : 1.0) | 334s
+epoque   3 | erreur de reconstruction 0.7078 (repere : 1.0) | 291s
+epoque   4 | erreur de reconstruction 0.3779 (repere : 1.0) | 297s
+epoque   5 | erreur de reconstruction 0.1622 (repere : 1.0) | 272s
+epoque   6 | erreur de reconstruction 0.0977 (repere : 1.0) | 321s
+epoque   7 | erreur de reconstruction 0.0907 (repere : 1.0) | 277s
+epoque   8 | erreur de reconstruction 0.0806 (repere : 1.0) | 346s
+epoque   9 | erreur de reconstruction 0.0720 (repere : 1.0) | 311s
+epoque  10 | erreur de reconstruction 0.0710 (repere : 1.0) | 312s
+epoque  11 | erreur de reconstruction 0.0685 (repere : 1.0) | 335s
+epoque  12 | erreur de reconstruction 0.0651 (repere : 1.0) | 305s
+epoque  13 | erreur de reconstruction 0.0563 (repere : 1.0) | 278s
+epoque  14 | erreur de reconstruction 0.0599 (repere : 1.0) | 313s
+epoque  15 | erreur de reconstruction 0.0553 (repere : 1.0) | 337s
+epoque  16 | erreur de reconstruction 0.0522 (repere : 1.0) | 413s
+epoque  17 | erreur de reconstruction 0.0465 (repere : 1.0) | 366s
+epoque  18 | erreur de reconstruction 0.0457 (repere : 1.0) | 326s
+epoque  19 | erreur de reconstruction 0.0512 (repere : 1.0) | 238s
+epoque  20 | erreur de reconstruction 0.0509 (repere : 1.0) | 375s
+epoque  21 | erreur de reconstruction 0.0517 (repere : 1.0) | 230s
+epoque  22 | erreur de reconstruction 0.0512 (repere : 1.0) | 363s
+epoque  23 | erreur de reconstruction 0.0481 (repere : 1.0) | 318s
+epoque  24 | erreur de reconstruction 0.0458 (repere : 1.0) | 461s
+epoque  25 | erreur de reconstruction 0.0523 (repere : 1.0) | 370s
+termine -> ../runs/ssl_pretrain/encoder.pt

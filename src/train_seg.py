@@ -16,7 +16,7 @@ Canaux d'entree possibles (--inputs) :
 
 Modeles (--model) :
   mini      le U-Net ecrit a la main, entraine de zero
-  resnet34  U-Net a encodeur ResNet-34, avec --strategy :
+  resnet34  U-Net a encodeur ResNet (--arch resnet18 ou resnet34), avec --strategy :
             all, frozen, first, last, lora, scratch (voir transfer.py)
 
 Exemples :
@@ -306,7 +306,7 @@ def main(a):
             groups.append({"params": old_params, "lr": a.lr / 10})
         c = model.count()
         n_total, n_train = c["total"], c["trainable"]
-        note = (f"ResNet-34 strategie={a.strategy} | encodeur ajuste a "
+        note = (f"{a.arch} strategie={a.strategy} | encodeur ajuste a "
                 f"{100 * c['encoder_trainable'] / c['encoder']:.1f} %")
     optimizer = torch.optim.AdamW(groups, weight_decay=a.weight_decay)
     scheduler = torch.optim.lr_scheduler.OneCycleLR(
