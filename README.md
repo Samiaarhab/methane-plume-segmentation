@@ -8,11 +8,11 @@ Détection de panaches de méthane sur des images hyperspectrales aéroportées 
 
 ## Résultats (F1 sur le test, seuil choisi sur la validation)
 
-Le test (342 tuiles) n'a été utilisé **qu'une fois**, à la fin. Le meilleur epoch et le seuil de décision sont choisis sur la validation (split par survol, aucune tuile d'un même survol des deux côtés).
+Tous les modèles sont entraînés sur **500 tuiles** des 3 425 disponibles (408 en entraînement, 92 en validation), sauf la ligne « 1300 tuiles ». Le test (342 tuiles) n'a été utilisé **qu'une fois**, à la fin. Le meilleur epoch et le seuil de décision sont choisis sur la validation (split par survol, aucune tuile d'un même survol des deux côtés).
 
 | Modèle | mag1c en entrée | F1 test | Précision | Rappel |
 |---|---|---|---|---|
-| mag1c seul (référence) | – | 0,22 | | |
+| mag1c seul (référence, seuil choisi sur la validation) | – | 0,223 | 0,150 | 0,433 |
 | **Ensemble de 3 mini U-Net + TTA** | oui | **0,654** | 0,543 | 0,824 |
 | mini U-Net, seed 0 / 1 / 2 | oui | 0,590 / 0,617 / 0,666 | | |
 | ResNet-18 Sentinel-2, début dégelé | oui | 0,586 | 0,453 | 0,827 |
@@ -29,12 +29,12 @@ Le test (342 tuiles) n'a été utilisé **qu'une fois**, à la fin. Le meilleur 
 Tous les chiffres : `results/125bandes/` (`results_test_125.csv`, `results_test_more.csv`, `results_ensemble.csv`, historiques d'entraînement, logs).
 
 Ce que les résultats montrent :
-- Le CNN avec mag1c en entrée fait environ **3 fois** mag1c seul sur le test (0,65 contre 0,22). mag1c est calculé à partir du spectre de la tuile, sans étiquette, et est disponible à l'inférence.
-- **Transfer learning** : Sentinel-2 (0,586) > ImageNet (0,469) > from scratch (0,394). Les filtres pré-entraînés sur Sentinel-2 sont alignés sur des longueurs d'onde réelles, alors qu'ImageNet moyenne les bandes.
-- **Sans mag1c**, le CNN à 500 tuiles ne bat pas mag1c sur le test (0,17 à 0,27). Avec 1300 tuiles à budget de calcul égal, il passe à 0,37.
+- Le CNN qui reçoit mag1c en entrée **affine mag1c** : F1 0,65 contre 0,22 pour mag1c seuillé seul (`results/125bandes/results_mag1c_test.csv`, calculé par `src/mag1c_test.py` sur les mêmes 342 tuiles, seuil choisi sur la validation). Le gain vient surtout de la précision (0,54 contre 0,15) : le réseau retire des fausses alertes. mag1c est calculé à partir du spectre de la tuile, sans étiquette, et est disponible à l'inférence : ce n'est pas une fuite. Mais ce modèle ne remplace pas mag1c, il s'appuie dessus.
+- **Transfer learning** (ResNet-18, mêmes réglages pour les 9 runs) : Sentinel-2 (0,586) > ImageNet (0,469) > from scratch (0,394). Chaque bande AVIRIS reçoit le filtre de la bande Sentinel-2 la plus proche ; Sentinel-2 n'ayant que deux bandes dans l'infrarouge court (≈ 1610 et 2190 nm), les bandes AVIRIS de cette zone partagent le même filtre de départ. Avec une seule seed par run, ce classement est une tendance, pas une preuve : seul l'écart entre le meilleur run Sentinel-2 et from scratch (0,19) dépasse nettement la variation entre seeds.
+- **Sans mag1c**, le CNN à 500 tuiles est au niveau de mag1c seul (0,17 et 0,27 contre 0,22). Avec 1300 tuiles à budget de calcul égal, il passe à 0,37, au-dessus de mag1c seul (une seule seed).
 - Le pré-entraînement auto-supervisé (reconstruction de bandes masquées sur des tuiles sans panache) accélère l'apprentissage mais ne dépasse pas l'entraînement de zéro ; l'encodeur gelé est inutilisable.
 
-Limites : une seule seed pour les ResNet et pour le run à 1300 tuiles ; le test contient peu de panaches, donc les écarts de quelques centièmes sont dans le bruit (le mini U-Net varie de ± 0,04 d'une seed à l'autre). Le TTA seul n'apporte pas de gain régulier ; le gain de l'ensemble vient de la moyenne des modèles. Les masques de STARCOP ont probablement été construits en s'appuyant sur des cartes mag1c : les étiquettes sont donc corrélées avec cette entrée.
+Limites : seulement 500 tuiles d'entraînement sur 3 425 (contrainte de temps et de disque) ; une seule seed pour les ResNet et pour le run à 1300 tuiles ; le mini U-Net avec mag1c est entraîné avec `pos_weight` 1, les ResNet et les mini U-Net sans mag1c avec `pos_weight` 3, donc ces familles ne se comparent pas directement entre elles ; avec 92 tuiles de validation, le choix de l'epoch et du seuil est instable (certains ResNet passent de 0,65 en validation à 0,41 en test ; mag1c seul passe lui-même de 0,35 à 0,22, le test est plus difficile) ; le test contient peu de panaches, donc les écarts de quelques centièmes sont dans le bruit (le mini U-Net varie de ± 0,04 d'une seed à l'autre). Le TTA seul n'apporte pas de gain régulier ; le gain de l'ensemble vient de la moyenne des modèles. Les masques de STARCOP ont probablement été construits en s'appuyant sur des cartes mag1c : les étiquettes sont donc corrélées avec cette entrée, ce qui favorise les modèles qui la reçoivent.
 
 ## Méthode
 
@@ -83,7 +83,7 @@ Les entrées doivent être normalisées avec `mean` et `std` de `norm.npz`.
 src/         modèles, entraînement, évaluation, ensemble + TTA, pré-entraînement
 scripts/     enchaînements d'expériences
 data_prep/   téléchargement des tuiles à 125 bandes
-models/      meilleurs poids (mini U-Net)
+models/      meilleurs poids (mini U-Net et 2 ResNet-18)
 results/     résultats et historiques d'entraînement
 ```
 
